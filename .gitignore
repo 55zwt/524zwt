@@ -1,0 +1,10 @@
+# 姓名：赵婉彤 | 学号：24001010524 | 时间：2026-11-30 | 大模型：Tencent Hunyuan Hy
+# 依赖目录
+node_modules/
+
+# 环境变量文件（含数据库凭据，禁止提交）
+.env
+
+# 系统临时文件
+.DS_Store
+Thumbs.db

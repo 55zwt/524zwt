@@ -1,0 +1,15 @@
+{
+  "name": "zwt-backend",
+  "version": "1.0.0",
+  "description": "赵婉彤全栈项目后端服务",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "mysql2": "^3.11.5"
+  }
+}
