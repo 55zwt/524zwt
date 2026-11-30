@@ -8,3 +8,6 @@ node_modules/
 # 系统临时文件
 .DS_Store
 Thumbs.db
+
+# 包管理器调试日志
+npminstall-debug.log
