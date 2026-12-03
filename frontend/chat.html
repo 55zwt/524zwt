@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<!--
+ 姓名：赵婉彤 | 学号：24001010524 | 时间：2026-12-03 | 大模型：GLM-5.3-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>智能问答 - 故宫文旅宣传网站</title>
+  <link rel="stylesheet" href="css/zhao_index.css">
+  <link rel="stylesheet" href="css/zhao_chat.css">
+</head>
+<body>
+  <canvas id="zhaoCanvas" class="zhao_canvas"></canvas>
+
+  <div class="zhao_wrapper zhao_wrapperWide">
+    <div class="zhao_topBar">
+      <a class="zhao_backLink" href="index.html">← 返回首页</a>
+    </div>
+
+    <header class="zhao_header zhao_headerCompact">
+      <div class="zhao_badge">RAG KB CHATBOT</div>
+      <h1 class="zhao_title">故宫智能问答</h1>
+      <p class="zhao_pageDesc">基于知识库检索的问答助手，问点关于故宫的事吧。</p>
+    </header>
+
+    <main class="zhao_chatLayout">
+      <aside class="zhao_sidebar">
+        <button type="button" id="zhao_newSessionBtn" class="zhao_btn zhao_btnBlock">＋ 新建会话</button>
+        <div class="zhao_sessionList" id="zhao_sessionList"></div>
+      </aside>
+
+      <section class="zhao_chatPanel">
+        <div class="zhao_messages" id="zhao_messages">
+          <p class="zhao_chatEmpty" id="zhao_chatEmpty">暂无消息，在下方输入框提问吧～</p>
+        </div>
+        <div class="zhao_inputArea">
+          <textarea id="zhao_questionInput" class="zhao_textarea" rows="2"
+            placeholder="输入问题，Enter 发送，Shift+Enter 换行"></textarea>
+          <button type="button" id="zhao_sendBtn" class="zhao_btn">发送</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="zhao_footer">© 2026 赵婉彤 · 24001010524</footer>
+  </div>
+
+  <div id="zhao_toast" class="zhao_toast" hidden></div>
+
+  <script src="js/zhao_canvas.js"></script>
+  <script src="js/zhao_chat.js"></script>
+</body>
+</html>

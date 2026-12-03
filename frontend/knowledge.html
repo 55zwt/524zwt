@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<!--
+ 姓名：赵婉彤 | 学号：24001010524 | 时间：2026-12-03 | 大模型：GLM-5.3-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>知识库管理 - 故宫文旅宣传网站</title>
+  <link rel="stylesheet" href="css/zhao_index.css">
+  <link rel="stylesheet" href="css/zhao_kb.css">
+</head>
+<body>
+  <canvas id="zhaoCanvas" class="zhao_canvas"></canvas>
+
+  <div class="zhao_wrapper">
+    <div class="zhao_topBar">
+      <a class="zhao_backLink" href="index.html">← 返回首页</a>
+    </div>
+
+    <header class="zhao_header zhao_headerCompact">
+      <div class="zhao_badge">RAG KNOWLEDGE BASE</div>
+      <h1 class="zhao_title">故宫知识库管理</h1>
+      <p class="zhao_pageDesc">上传宫苑史料文档（.txt / .pdf），解析为片段供智能问答检索引用。</p>
+    </header>
+
+    <main class="zhao_main">
+      <section class="zhao_card">
+        <h2 class="zhao_sectionTitle">上传文档</h2>
+        <div class="zhao_uploadRow">
+          <input type="file" id="zhao_fileInput" class="zhao_fileInput" accept=".txt,.pdf">
+          <button type="button" id="zhao_uploadBtn" class="zhao_btn">上传文档</button>
+        </div>
+        <p class="zhao_uploadHint">仅支持 .txt / .pdf 文件，大小不超过 5MB。</p>
+        <div class="zhao_progress" id="zhao_progress" hidden>
+          <div class="zhao_progressBar"></div>
+        </div>
+        <p class="zhao_uploadStatus" id="zhao_uploadStatus"></p>
+      </section>
+
+      <section class="zhao_card">
+        <h2 class="zhao_sectionTitle">文档列表</h2>
+        <div class="zhao_tableWrap">
+          <table class="zhao_table">
+            <thead>
+              <tr>
+                <th>文件名</th>
+                <th>类型</th>
+                <th>状态</th>
+                <th>片段数</th>
+                <th>创建时间</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="zhao_docTbody"></tbody>
+          </table>
+        </div>
+        <p class="zhao_empty" id="zhao_emptyTip" hidden>暂无文档，请先上传。</p>
+      </section>
+    </main>
+
+    <footer class="zhao_footer">© 2026 赵婉彤 · 24001010524</footer>
+  </div>
+
+  <div id="zhao_toast" class="zhao_toast" hidden></div>
+
+  <script src="js/zhao_canvas.js"></script>
+  <script src="js/zhao_kb.js"></script>
+</body>
+</html>
