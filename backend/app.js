@@ -6,6 +6,7 @@ require('dotenv').config();
 const zhao_express = require('express');
 const zhao_cors = require('cors');
 const zhao_path = require('path');
+const zhao_databaseRouter = require('./routes/zhao_database');
 
 const zhao_app = zhao_express();
 const zhao_PORT = 524;
@@ -17,6 +18,9 @@ zhao_app.use(zhao_express.urlencoded({ extended: true }));
 
 // 使用 express.static 托管 frontend 目录
 zhao_app.use(zhao_express.static(zhao_path.join(__dirname, '..', 'frontend')));
+
+// 数据库连接接口
+zhao_app.use('/api/database', zhao_databaseRouter);
 
 // 所有接口统一以 /api/ 为前缀，未匹配的接口返回统一 JSON 格式
 zhao_app.use('/api', (zhao_req, zhao_res) => {
