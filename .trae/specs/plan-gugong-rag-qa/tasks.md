@@ -40,7 +40,7 @@
 - [x] Task 9: 文档完善与收尾
   - [x] 9.1 完善 `readme.md`：环境要求、启动步骤、配置项、功能清单
   - [x] 9.2 按指导书"实验课后任务"撰写《LLM应用设计 项目报告》（需求与实现、功能概述、AI 工具与大模型版本、三类截图、提示词优化说明 ≥100 字、项目总结）
-  - [ ] 9.3 全量追加记录 `zwt_prompt.md`、`zhao_interface.md`、`zhao_database.md` 后 git 提交并推送 GitHub
+  - [x] 9.3 全量追加记录 `zwt_prompt.md`、`zhao_interface.md`、`zhao_database.md` 后 git 提交并推送 GitHub
 
 # Task Dependencies
 - Task 3 依赖 Task 1（需 .env 与可用的 LLM 服务）
