@@ -11,7 +11,3 @@ Thumbs.db
 
 # 包管理器调试日志
 npminstall-debug.log
-
-# 知识库上传文件（保留目录占位）
-backend/uploads/*
-!backend/uploads/.gitkeep
