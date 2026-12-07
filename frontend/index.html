@@ -1,52 +1,166 @@
 <!DOCTYPE html>
 <!--
- 姓名：赵婉彤 | 学号：24001010524 | 时间：2026-11-30 | 大模型：Tencent Hunyuan Hy
+ 姓名：赵婉彤 | 学号：24001010524 | 时间：2026-12-07 | 大模型：GLM-5.3-Flash
+ 首页：轮播图 + 分类选项卡 + 推荐内容卡片 + 全部页面导航（canvas 粒子背景）
 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>赵婉彤 · 学习成果展示平台</title>
-  <link rel="stylesheet" href="css/zhao_index.css">
+  <title>故宫文旅 - 首页 | 紫禁城六百年文化之旅</title>
+  <link rel="icon" href="images/zhao_logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/zhaowantong.css">
 </head>
 <body>
   <canvas id="zhaoCanvas" class="zhao_canvas"></canvas>
 
-  <div class="zhao_wrapper">
-    <header class="zhao_header">
-      <div class="zhao_badge">WEB FULL-STACK PROJECT</div>
-      <h1 class="zhao_title">赵婉彤 · 学习成果展示平台</h1>
-      <div class="zhao_meta">
-        <span class="zhao_metaItem">姓名：赵婉彤</span>
-        <span class="zhao_metaItem">学号：24001010524</span>
-        <span class="zhao_metaItem">项目名称：学习成果展示平台</span>
-        <span class="zhao_metaItem">项目类别：自选</span>
-      </div>
-    </header>
-
-    <main class="zhao_main">
-      <h2 class="zhao_sectionTitle">页面导航</h2>
-      <nav class="zhao_navGrid">
-        <a class="zhao_navCard" href="index.html">
-          <span class="zhao_cardIcon">01</span>
-          <span class="zhao_cardName">首页</span>
-          <span class="zhao_cardDesc">项目介绍与全部页面入口</span>
-          <span class="zhao_cardFile">index.html</span>
-        </a>
-        <a class="zhao_navCard" href="database.html">
-          <span class="zhao_cardIcon">02</span>
-          <span class="zhao_cardName">数据库连接</span>
-          <span class="zhao_cardDesc">输入用户名密码测试 MySQL 连接</span>
-          <span class="zhao_cardFile">database.html</span>
-        </a>
-        <!-- 新建 HTML 页面后，在此处追加超链接入口（文件名包含 detail 的页面除外） -->
+  <!-- 页头 -->
+  <header class="zhao_header">
+    <div class="zhao_headerInner">
+      <a class="zhao_logo" href="index.html">
+        <img src="images/zhao_logo.svg" alt="故宫文旅">
+        <span>故宫文旅<small>紫禁城 · 六百年</small></span>
+      </a>
+      <nav class="zhao_nav">
+        <a href="index.html" data-zhao-nav="index"><i class="zhao_iconfont">&#xe600;</i>首页</a>
+        <a href="list.html" data-zhao-nav="list"><i class="zhao_iconfont">&#xe603;</i>景点栏目</a>
+        <a href="search.html" data-zhao-nav="search"><i class="zhao_iconfont">&#xe601;</i>搜索</a>
+        <a href="ai.html" data-zhao-nav="ai"><i class="zhao_iconfont">&#xe607;</i>AI 助手</a>
+        <a href="about.html" data-zhao-nav="about"><i class="zhao_iconfont">&#xe606;</i>关于故宫</a>
       </nav>
-      <p class="zhao_hint">更多功能页面开发中，完成后将自动加入上方导航。</p>
-    </main>
+      <div class="zhao_userBox" id="zhaoUserBox"></div>
+    </div>
+  </header>
 
-    <footer class="zhao_footer">© 2026 赵婉彤 · 24001010524</footer>
-  </div>
+  <main class="zhao_main">
+    <!-- 轮播图 -->
+    <section class="zhao_banner" id="zhaoBanner">
+      <div class="zhao_bannerSlide zhao_on">
+        <img src="images/zhao_banner1.svg" alt="紫禁城晨曦">
+        <div class="zhao_bannerCaption">
+          <h2>紫禁城 · 六百年</h2>
+          <p>一座城，藏尽中华文明的巅峰岁月</p>
+        </div>
+      </div>
+      <div class="zhao_bannerSlide">
+        <img src="images/zhao_banner2.svg" alt="角楼夜色">
+        <div class="zhao_bannerCaption">
+          <h2>九梁十八柱 · 七十二条脊</h2>
+          <p>角楼夜色，筒子河畔的倒影绝景</p>
+        </div>
+      </div>
+      <div class="zhao_bannerSlide">
+        <img src="images/zhao_banner3.svg" alt="御园冬雪">
+        <div class="zhao_bannerCaption">
+          <h2>红墙白雪 · 落雪成诗</h2>
+          <p>冬季限定，紫禁城最浪漫的季节</p>
+        </div>
+      </div>
+      <span class="zhao_bannerArrow zhao_prev" id="zhaoBannerPrev">&lsaquo;</span>
+      <span class="zhao_bannerArrow zhao_next" id="zhaoBannerNext">&rsaquo;</span>
+      <div class="zhao_bannerDots" id="zhaoBannerDots"></div>
+    </section>
 
+    <!-- 分类选项卡 + 推荐内容（数据驱动渲染） -->
+    <section>
+      <div class="zhao_tabs" id="zhaoTabs">
+        <span class="zhao_tabItem zhao_on" data-zhao-cat="0">热门推荐</span>
+        <span class="zhao_tabItem" data-zhao-cat="1">宫殿建筑</span>
+        <span class="zhao_tabItem" data-zhao-cat="2">珍宝文物</span>
+        <span class="zhao_tabItem" data-zhao-cat="3">御苑景观</span>
+        <span class="zhao_tabItem" data-zhao-cat="4">历史故事</span>
+        <span class="zhao_tabItem" data-zhao-cat="5">游览攻略</span>
+      </div>
+      <div class="zhao_cardGrid" id="zhaoTabCards">
+        <div class="zhao_loading">内容加载中……</div>
+      </div>
+    </section>
+
+    <!-- 全部页面导航（项目页面入口） -->
+    <section>
+      <div class="zhao_tabs"><span class="zhao_tabItem zhao_on">全站页面导航</span></div>
+      <div class="zhao_cardGrid" style="grid-template-columns:repeat(3,1fr)">
+        <a class="zhao_card" href="list.html">
+          <div class="zhao_cardBody"><span class="zhao_cardTag">二级栏目</span>
+            <span class="zhao_cardTitle">景点栏目 list.html</span>
+            <span class="zhao_cardSummary">全部分类筛选、卡片列表与分页浏览</span>
+          </div>
+        </a>
+        <a class="zhao_card" href="search.html">
+          <div class="zhao_cardBody"><span class="zhao_cardTag">自选页面</span>
+            <span class="zhao_cardTitle">搜索页 search.html</span>
+            <span class="zhao_cardSummary">关键词搜索、历史记录（本地存储）</span>
+          </div>
+        </a>
+        <a class="zhao_card" href="ai.html">
+          <div class="zhao_cardBody"><span class="zhao_cardTag">LLM 功能</span>
+            <span class="zhao_cardTitle">AI 游览助手 ai.html</span>
+            <span class="zhao_cardSummary">大模型驱动的故宫智能问答</span>
+          </div>
+        </a>
+        <a class="zhao_card" href="login.html">
+          <div class="zhao_cardBody"><span class="zhao_cardTag">账号</span>
+            <span class="zhao_cardTitle">登录页 login.html</span>
+            <span class="zhao_cardSummary">表单校验、图形验证码、状态保持</span>
+          </div>
+        </a>
+        <a class="zhao_card" href="register.html">
+          <div class="zhao_cardBody"><span class="zhao_cardTag">账号</span>
+            <span class="zhao_cardTitle">注册页 register.html</span>
+            <span class="zhao_cardSummary">用户名 / 密码 / 邮箱正则校验</span>
+          </div>
+        </a>
+        <a class="zhao_card" href="profile.html">
+          <div class="zhao_cardBody"><span class="zhao_cardTag">必选页面</span>
+            <span class="zhao_cardTitle">个人中心 profile.html</span>
+            <span class="zhao_cardSummary">我的信息、收藏、浏览历史、后台入口</span>
+          </div>
+        </a>
+        <a class="zhao_card" href="about.html">
+          <div class="zhao_cardBody"><span class="zhao_cardTag">自选页面</span>
+            <span class="zhao_cardTitle">关于故宫 about.html</span>
+            <span class="zhao_cardSummary">开放信息与常见问题手风琴</span>
+          </div>
+        </a>
+        <a class="zhao_card" href="admin.html">
+          <div class="zhao_cardBody"><span class="zhao_cardTag">后台管理</span>
+            <span class="zhao_cardTitle">管理后台 admin.html</span>
+            <span class="zhao_cardSummary">仪表盘 + 内容/分类/用户/评论管理</span>
+          </div>
+        </a>
+        <a class="zhao_card" href="detail.html?id=1">
+          <div class="zhao_cardBody"><span class="zhao_cardTag">三级详情</span>
+            <span class="zhao_cardTitle">内容详情 detail.html?id=</span>
+            <span class="zhao_cardSummary">URL 传参按 id 加载，含评论与点赞</span>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="zhao_footer">
+    <div class="zhao_footerInner">
+      <div>
+        <h4>快速入口</h4>
+        <a href="index.html">首页</a><a href="list.html">景点栏目</a><a href="search.html">搜索</a>
+        <a href="login.html">登录</a><a href="register.html">注册</a><a href="profile.html">个人中心</a>
+        <a href="about.html">关于故宫</a><a href="ai.html">AI 助手</a>
+      </div>
+      <div>
+        <h4>管理员入口</h4>
+        <a href="admin.html">后台管理（需管理员登录）</a>
+      </div>
+      <div>
+        <h4>项目信息</h4>
+        <p style="line-height:2">高级网页设计 I 三级项目<br>姓名：赵婉彤 | 学号：24001010524</p>
+      </div>
+    </div>
+    <div class="zhao_footerCopyright">© 2026 故宫文旅宣传网站 · 赵婉彤 24001010524 · 仅用于课程学习</div>
+  </footer>
+
+  <script src="js/zhao_common.js"></script>
   <script src="js/zhao_canvas.js"></script>
+  <script src="js/zhao_index.js"></script>
 </body>
 </html>

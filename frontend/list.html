@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<!--
+ 姓名：赵婉彤 | 学号：24001010524 | 时间：2026-12-07 | 大模型：GLM-5.3-Flash
+ 景点栏目列表页：Grid 双栏布局，分类筛选 + 关键词过滤 + 分页（数据驱动渲染）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>景点栏目 - 故宫文旅</title>
+  <link rel="icon" href="images/zhao_logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/zhaowantong.css">
+</head>
+<body>
+  <!-- 页头 -->
+  <header class="zhao_header">
+    <div class="zhao_headerInner">
+      <a class="zhao_logo" href="index.html">
+        <img src="images/zhao_logo.svg" alt="故宫文旅">
+        <span>故宫文旅<small>紫禁城 · 六百年</small></span>
+      </a>
+      <nav class="zhao_nav">
+        <a href="index.html" data-zhao-nav="index"><i class="zhao_iconfont">&#xe600;</i>首页</a>
+        <a href="list.html" data-zhao-nav="list"><i class="zhao_iconfont">&#xe603;</i>景点栏目</a>
+        <a href="search.html" data-zhao-nav="search"><i class="zhao_iconfont">&#xe601;</i>搜索</a>
+        <a href="ai.html" data-zhao-nav="ai"><i class="zhao_iconfont">&#xe607;</i>AI 助手</a>
+        <a href="about.html" data-zhao-nav="about"><i class="zhao_iconfont">&#xe606;</i>关于故宫</a>
+      </nav>
+      <div class="zhao_userBox" id="zhaoUserBox"></div>
+    </div>
+  </header>
+
+  <main class="zhao_main">
+    <h1 class="zhao_pageTitle">景点栏目</h1>
+    <p class="zhao_pageSub">按分类浏览紫禁城的宫殿、珍宝、御苑与攻略，点击卡片查看图文详情</p>
+
+    <div class="zhao_searchBar">
+      <input type="text" id="zhaoListKw" placeholder="在列表内筛选关键词，如：太和殿 / 珍宝馆 / 路线">
+      <button id="zhaoListSearchBtn"><i class="zhao_iconfont">&#xe601;</i>筛选</button>
+    </div>
+
+    <div class="zhao_listLayout">
+      <!-- 分类侧栏 -->
+      <aside class="zhao_sidePanel">
+        <h3>内容分类</h3>
+        <div id="zhaoCatList"><div class="zhao_loading">加载中……</div></div>
+      </aside>
+      <!-- 卡片列表 -->
+      <section class="zhao_listCol">
+        <div class="zhao_cardGrid" id="zhaoListCards"><div class="zhao_loading">内容加载中……</div></div>
+        <div class="zhao_pagination" id="zhaoPager"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="zhao_footer">
+    <div class="zhao_footerInner">
+      <div>
+        <h4>快速入口</h4>
+        <a href="index.html">首页</a><a href="list.html">景点栏目</a><a href="search.html">搜索</a>
+        <a href="login.html">登录</a><a href="register.html">注册</a><a href="profile.html">个人中心</a>
+        <a href="about.html">关于故宫</a><a href="ai.html">AI 助手</a>
+      </div>
+      <div>
+        <h4>管理员入口</h4>
+        <a href="admin.html">后台管理（需管理员登录）</a>
+      </div>
+      <div>
+        <h4>项目信息</h4>
+        <p style="line-height:2">高级网页设计 I 三级项目<br>姓名：赵婉彤 | 学号：24001010524</p>
+      </div>
+    </div>
+    <div class="zhao_footerCopyright">© 2026 故宫文旅宣传网站 · 赵婉彤 24001010524 · 仅用于课程学习</div>
+  </footer>
+
+  <script src="js/zhao_common.js"></script>
+  <script src="js/zhao_list.js"></script>
+</body>
+</html>

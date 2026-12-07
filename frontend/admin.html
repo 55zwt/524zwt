@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<!--
+ 姓名：赵婉彤 | 学号：24001010524 | 时间：2026-12-07 | 大模型：GLM-5.3-Flash
+ 后台管理页（管理端首页）：仪表盘（ECharts 真实统计数据）+ 内容/分类/用户/评论 4 实体增删改查（搜索+分页）
+ 页面鉴权：加载时校验 token 且要求 admin 角色，未登录跳转登录页；接口层面同样 401 拦截
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>后台管理 - 故宫文旅</title>
+  <link rel="icon" href="images/zhao_logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/zhaowantong.css">
+</head>
+<body>
+  <!-- 页头 -->
+  <header class="zhao_header">
+    <div class="zhao_headerInner">
+      <a class="zhao_logo" href="index.html">
+        <img src="images/zhao_logo.svg" alt="故宫文旅">
+        <span>故宫文旅<small>管理控制台</small></span>
+      </a>
+      <nav class="zhao_nav">
+        <a href="index.html"><i class="zhao_iconfont">&#xe600;</i>返回前台</a>
+        <a href="profile.html"><i class="zhao_iconfont">&#xe602;</i>我的</a>
+      </nav>
+      <div class="zhao_userBox" id="zhaoAdminUser"></div>
+    </div>
+  </header>
+
+  <div class="zhao_adminLayout">
+    <!-- 侧边栏 -->
+    <aside class="zhao_adminSide">
+      <h3>管理导航</h3>
+      <a data-zhao-view="dash" class="zhao_on"><i class="zhao_iconfont">&#xe606;</i>仪表盘</a>
+      <a data-zhao-view="content"><i class="zhao_iconfont">&#xe600;</i>内容管理</a>
+      <a data-zhao-view="category"><i class="zhao_iconfont">&#xe603;</i>分类管理</a>
+      <a data-zhao-view="user"><i class="zhao_iconfont">&#xe602;</i>用户管理</a>
+      <a data-zhao-view="comment"><i class="zhao_iconfont">&#xe607;</i>评论管理</a>
+    </aside>
+
+    <!-- 主区域 -->
+    <section class="zhao_adminMain">
+      <!-- 仪表盘 -->
+      <div id="zhaoViewDash">
+        <div class="zhao_adminHead">
+          <h2>数据仪表盘</h2>
+          <button class="zhao_btnAdd" id="zhaoDashRefresh">刷新数据</button>
+        </div>
+        <div class="zhao_dashCards" id="zhaoDashCards">
+          <div class="zhao_dashCard"><i class="zhao_iconfont">&#xe600;</i><div><b id="zhaoStContent">-</b><span>内容总数</span></div></div>
+          <div class="zhao_dashCard"><i class="zhao_iconfont">&#xe603;</i><div><b id="zhaoStCategory">-</b><span>分类总数</span></div></div>
+          <div class="zhao_dashCard"><i class="zhao_iconfont">&#xe602;</i><div><b id="zhaoStUser">-</b><span>用户总数</span></div></div>
+          <div class="zhao_dashCard"><i class="zhao_iconfont">&#xe607;</i><div><b id="zhaoStComment">-</b><span>评论总数</span></div></div>
+        </div>
+        <div class="zhao_chartGrid">
+          <div class="zhao_dashChart">
+            <h3>各分类内容数量</h3>
+            <div class="zhao_chartBox" id="zhaoChartCat"></div>
+          </div>
+          <div class="zhao_dashChart">
+            <h3>近 7 天内容新增</h3>
+            <div class="zhao_chartBox" id="zhaoChartLine"></div>
+          </div>
+          <div class="zhao_dashChart">
+            <h3>浏览量 TOP5 内容</h3>
+            <div class="zhao_chartBox" id="zhaoChartTop"></div>
+          </div>
+          <div class="zhao_dashChart">
+            <h3>评论评分分布</h3>
+            <div class="zhao_chartBox" id="zhaoChartPie"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 实体管理（4 个实体共用一套表格渲染） -->
+      <div id="zhaoViewEntity" style="display:none">
+        <div class="zhao_adminHead">
+          <h2 id="zhaoEntityTitle">管理</h2>
+          <div class="zhao_adminSearch">
+            <input type="text" id="zhaoAdminKw" placeholder="输入关键词搜索…">
+            <button class="zhao_btnAdd" id="zhaoAdminSearchBtn">搜索</button>
+            <button class="zhao_btnAdd" id="zhaoAdminAddBtn" style="background:#2f7d4f">新增</button>
+          </div>
+        </div>
+        <table class="zhao_adminTable">
+          <thead id="zhaoAdminThead"></thead>
+          <tbody id="zhaoAdminTbody"><tr><td class="zhao_loading" colspan="9">加载中……</td></tr></tbody>
+        </table>
+        <div class="zhao_pagination" id="zhaoAdminPager"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 新增 / 编辑弹窗 -->
+  <div class="zhao_modalMask" id="zhaoModalMask">
+    <div class="zhao_modal">
+      <h3><span id="zhaoModalTitle">新增</span><span id="zhaoModalClose">×</span></h3>
+      <form id="zhaoModalForm"></form>
+      <div class="zhao_modalFoot">
+        <button class="zhao_btnGhost" id="zhaoModalCancel">取消</button>
+        <button class="zhao_btnMain" id="zhaoModalSave">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/zhao_common.js"></script>
+  <script src="js/lib/echarts.min.js"></script>
+  <script src="js/zhao_admin.js"></script>
+</body>
+</html>

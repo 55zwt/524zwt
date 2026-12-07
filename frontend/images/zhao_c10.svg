@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="260" viewBox="0 0 400 260">
+  <defs><linearGradient id="zhao_bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#faeadd"/><stop offset="1" stop-color="#faeadd" stop-opacity="0.7"/>
+  </linearGradient></defs>
+  <rect width="400" height="260" fill="url(#zhao_bg)"/>
+  <circle cx="132" cy="70" r="26" fill="#f5d693" opacity="0.5"/>
+  <rect x="0" y="161.2" width="400" height="98.8" fill="#a03d2d" opacity="0.9"/>
+    <rect x="0" y="161.2" width="400" height="13" fill="#f5d693"/>
+    <line x1="0" y1="195" x2="400" y2="195" stroke="#00000022" stroke-width="2"/><circle cx="150" cy="95" r="30" fill="#f5d693" opacity="0.9"/><circle cx="215" cy="85" r="24" fill="#f5d693" opacity="0.7"/><path d="M180 260 L180 150 Q180 110 205 110 Q230 110 230 150 L230 260 Z" fill="#f5d693" opacity="0.85"/><ellipse cx="315" cy="120" rx="20" ry="16" fill="#f5d693"/>
+    <rect x="309" y="97.6" width="12" height="6" fill="#f5d693" opacity="0.8"/>
+    <line x1="315" y1="97.6" x2="315" y2="86" stroke="#f5d693" stroke-width="2"/>
+    <line x1="295" y1="120" x2="335" y2="120" stroke="#fff" stroke-width="1.6" opacity="0.5"/>
+</svg>

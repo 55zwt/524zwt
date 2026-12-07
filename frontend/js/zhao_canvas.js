@@ -1,82 +1,77 @@
 /*
- * 姓名：赵婉彤 | 学号：24001010524 | 时间：2026-11-30 | 大模型：Tencent Hunyuan Hy
+ * 姓名：赵婉彤 | 学号：24001010524 | 时间：2026-12-07 | 大模型：GLM-5.3-Flash
+ * zhao_canvas.js —— 首页 Canvas 粒子背景动画
+ * 动画：canvas 粒子（requestAnimationFrame 驱动，金色尘埃漂浮 + 鼠标交互连线）
  */
-(function zhao_initCanvasAnimation() {
+(function () {
   const zhao_canvas = document.getElementById('zhaoCanvas');
   if (!zhao_canvas) return;
-
   const zhao_ctx = zhao_canvas.getContext('2d');
-  let zhao_width = 0;
-  let zhao_height = 0;
-  let zhao_particles = [];
-  const zhao_particleCount = 90;
+  let zhao_W = 0, zhao_H = 0, zhao_dots = [];
+  const zhao_mouse = { x: -9999, y: -9999 };
+  const zhao_COUNT = 70;
 
   function zhao_resize() {
-    zhao_width = zhao_canvas.width = window.innerWidth;
-    zhao_height = zhao_canvas.height = window.innerHeight;
+    zhao_W = zhao_canvas.width = window.innerWidth;
+    zhao_H = zhao_canvas.height = window.innerHeight;
   }
-
-  function zhao_createParticle() {
-    return {
-      x: Math.random() * zhao_width,
-      y: Math.random() * zhao_height,
-      r: Math.random() * 2 + 1,
-      dx: (Math.random() - 0.5) * 0.5,
-      dy: (Math.random() - 0.5) * 0.5,
-      alpha: Math.random() * 0.5 + 0.2
-    };
-  }
-
-  function zhao_initParticles() {
-    zhao_particles = [];
-    for (let zhao_i = 0; zhao_i < zhao_particleCount; zhao_i++) {
-      zhao_particles.push(zhao_createParticle());
+  function zhao_init() {
+    zhao_dots = [];
+    for (let i = 0; i < zhao_COUNT; i++) {
+      zhao_dots.push({
+        x: Math.random() * zhao_W,
+        y: Math.random() * zhao_H,
+        vx: (Math.random() - 0.5) * 0.5,
+        vy: (Math.random() - 0.5) * 0.5,
+        r: Math.random() * 2.2 + 0.8,
+        a: Math.random() * 0.5 + 0.2
+      });
     }
   }
-
-  function zhao_draw() {
-    zhao_ctx.clearRect(0, 0, zhao_width, zhao_height);
-
-    for (let zhao_i = 0; zhao_i < zhao_particles.length; zhao_i++) {
-      const zhao_p = zhao_particles[zhao_i];
-      zhao_p.x += zhao_p.dx;
-      zhao_p.y += zhao_p.dy;
-
-      if (zhao_p.x < 0 || zhao_p.x > zhao_width) zhao_p.dx *= -1;
-      if (zhao_p.y < 0 || zhao_p.y > zhao_height) zhao_p.dy *= -1;
-
+  function zhao_step() {
+    zhao_ctx.clearRect(0, 0, zhao_W, zhao_H);
+    for (const d of zhao_dots) {
+      d.x += d.vx; d.y += d.vy;
+      if (d.x < 0 || d.x > zhao_W) d.vx *= -1;
+      if (d.y < 0 || d.y > zhao_H) d.vy *= -1;
       zhao_ctx.beginPath();
-      zhao_ctx.arc(zhao_p.x, zhao_p.y, zhao_p.r, 0, Math.PI * 2);
-      zhao_ctx.fillStyle = 'rgba(165, 180, 252, ' + zhao_p.alpha + ')';
+      zhao_ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+      zhao_ctx.fillStyle = `rgba(201, 162, 39, ${d.a})`;
       zhao_ctx.fill();
     }
-
-    for (let zhao_i = 0; zhao_i < zhao_particles.length; zhao_i++) {
-      for (let zhao_j = zhao_i + 1; zhao_j < zhao_particles.length; zhao_j++) {
-        const zhao_a = zhao_particles[zhao_i];
-        const zhao_b = zhao_particles[zhao_j];
-        const zhao_dx = zhao_a.x - zhao_b.x;
-        const zhao_dy = zhao_a.y - zhao_b.y;
-        const zhao_dist = Math.sqrt(zhao_dx * zhao_dx + zhao_dy * zhao_dy);
-
-        if (zhao_dist < 110) {
+    // 粒子之间距离小于 110px 时连线，靠近鼠标时高亮
+    for (let i = 0; i < zhao_dots.length; i++) {
+      for (let j = i + 1; j < zhao_dots.length; j++) {
+        const dx = zhao_dots[i].x - zhao_dots[j].x;
+        const dy = zhao_dots[i].y - zhao_dots[j].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 110) {
           zhao_ctx.beginPath();
-          zhao_ctx.moveTo(zhao_a.x, zhao_a.y);
-          zhao_ctx.lineTo(zhao_b.x, zhao_b.y);
-          zhao_ctx.strokeStyle = 'rgba(129, 140, 248, ' + (0.18 * (1 - zhao_dist / 110)) + ')';
+          zhao_ctx.moveTo(zhao_dots[i].x, zhao_dots[i].y);
+          zhao_ctx.lineTo(zhao_dots[j].x, zhao_dots[j].y);
+          zhao_ctx.strokeStyle = `rgba(157, 50, 50, ${0.16 * (1 - dist / 110)})`;
+          zhao_ctx.lineWidth = 1;
           zhao_ctx.stroke();
         }
       }
+      const mdx = zhao_dots[i].x - zhao_mouse.x;
+      const mdy = zhao_dots[i].y - zhao_mouse.y;
+      const mdist = Math.sqrt(mdx * mdx + mdy * mdy);
+      if (mdist < 150) {
+        zhao_ctx.beginPath();
+        zhao_ctx.moveTo(zhao_dots[i].x, zhao_dots[i].y);
+        zhao_ctx.lineTo(zhao_mouse.x, zhao_mouse.y);
+        zhao_ctx.strokeStyle = `rgba(242, 201, 121, ${0.4 * (1 - mdist / 150)})`;
+        zhao_ctx.stroke();
+      }
     }
-
-    window.requestAnimationFrame(zhao_draw);
+    requestAnimationFrame(zhao_step);
   }
-
+  window.addEventListener('resize', () => { zhao_resize(); zhao_init(); });
+  window.addEventListener('mousemove', (e) => { zhao_mouse.x = e.clientX; zhao_mouse.y = e.clientY; });
+  window.addEventListener('mouseout', () => { zhao_mouse.x = -9999; zhao_mouse.y = -9999; });
   zhao_resize();
-  zhao_initParticles();
-  window.addEventListener('resize', function zhao_onResize() {
-    zhao_resize();
-    zhao_initParticles();
-  });
-  zhao_draw();
+  zhao_init();
+  zhao_step();
+  console.log('Canvas 粒子背景动画已启动');
 })();

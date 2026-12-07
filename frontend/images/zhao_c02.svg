@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="260" viewBox="0 0 400 260">
+  <defs><linearGradient id="zhao_bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#e8f0f7"/><stop offset="1" stop-color="#e8f0f7" stop-opacity="0.7"/>
+  </linearGradient></defs>
+  <rect width="400" height="260" fill="url(#zhao_bg)"/>
+  <circle cx="68" cy="70" r="26" fill="#e3b34f" opacity="0.5"/>
+  <rect x="0" y="161.2" width="400" height="98.8" fill="#2b5d8f" opacity="0.9"/>
+    <rect x="0" y="161.2" width="400" height="13" fill="#f5d693"/>
+    <line x1="0" y1="195" x2="400" y2="195" stroke="#00000022" stroke-width="2"/><path d="M109.6 190 Q120 109 130.4 190 L174.6 190 Q185 100 195.39999999999998 190 Z" fill="#e3b34f"/>
+    <rect x="65.4" y="190" width="109.2" height="37.8" fill="#e3b34f" opacity="0.92"/>
+    <rect x="75.8" y="227.8" width="88.4" height="25.200000000000003" fill="#e3b34f" opacity="0.75"/>
+    <circle cx="120" cy="125.2" r="5.3999999999999995" fill="#fff" opacity="0.85"/><path d="M280.4 195 Q290 123 299.6 195 L340.4 195 Q350 115 359.6 195 Z" fill="#e3b34f"/>
+    <rect x="239.6" y="195" width="100.8" height="33.6" fill="#e3b34f" opacity="0.92"/>
+    <rect x="249.2" y="228.6" width="81.60000000000001" height="22.400000000000002" fill="#e3b34f" opacity="0.75"/>
+    <circle cx="290" cy="137.4" r="4.8" fill="#fff" opacity="0.85"/><path d="M170 200 L170 156 Q200 120 230 156 L230 200 Z" fill="#1d0d0d" opacity="0.55"/>
+    <path d="M170 200 L170 156 Q200 120 230 156 L230 200" fill="none" stroke="#e8f0f7" stroke-width="4.8"/>
+</svg>
