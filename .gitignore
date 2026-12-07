@@ -11,3 +11,8 @@ Thumbs.db
 
 # 包管理器调试日志
 npminstall-debug.log
+
+# 编辑器 / 工具临时目录
+.trae/
+.trae-html-share-packages/
+.screenshots/

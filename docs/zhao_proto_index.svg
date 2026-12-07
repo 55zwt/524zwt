@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="860" viewBox="0 0 1200 860">
+  <rect width="1200" height="860" fill="#ffffff"/>
+  <text x="30" y="46" font-size="26" font-weight="bold" fill="#9d3232" font-family="sans-serif">原型稿：首页 index.html</text>
+  <text x="30" y="76" font-size="14" fill="#888" font-family="sans-serif">故宫文旅宣传网站 · 原创原型（PC 端 1200px）· 赵婉彤 24001010524</text>
+  
+  <rect x="30" y="100" width="1140" height="60" fill="#9d3232" rx="6"/>
+  <rect x="50" y="112" width="140" height="36" fill="#f2c979" stroke="#f2c979" rx="8"/>
+  <text x="120" y="135" font-size="14" fill="#6f6656" text-anchor="middle" font-family="sans-serif">LOGO+站名</text>
+  <rect x="240" y="112" width="90" height="36" fill="#f3ede0" stroke="#b8ab8f" rx="8"/>
+  <text x="285" y="135" font-size="14" fill="#6f6656" text-anchor="middle" font-family="sans-serif">首页</text><rect x="345" y="112" width="90" height="36" fill="#f3ede0" stroke="#b8ab8f" rx="8"/>
+  <text x="390" y="135" font-size="14" fill="#6f6656" text-anchor="middle" font-family="sans-serif">景点栏目</text><rect x="450" y="112" width="90" height="36" fill="#f3ede0" stroke="#b8ab8f" rx="8"/>
+  <text x="495" y="135" font-size="14" fill="#6f6656" text-anchor="middle" font-family="sans-serif">搜索</text><rect x="555" y="112" width="90" height="36" fill="#f3ede0" stroke="#b8ab8f" rx="8"/>
+  <text x="600" y="135" font-size="14" fill="#6f6656" text-anchor="middle" font-family="sans-serif">AI助手</text><rect x="660" y="112" width="90" height="36" fill="#f3ede0" stroke="#b8ab8f" rx="8"/>
+  <text x="705" y="135" font-size="14" fill="#6f6656" text-anchor="middle" font-family="sans-serif">关于</text>
+  <rect x="1000" y="112" width="70" height="36" fill="#f3ede0" stroke="#b8ab8f" rx="8"/>
+  <text x="1035" y="135" font-size="14" fill="#6f6656" text-anchor="middle" font-family="sans-serif">登录</text><rect x="1080" y="112" width="70" height="36" fill="#f3ede0" stroke="#b8ab8f" rx="8"/>
+  <text x="1115" y="135" font-size="14" fill="#6f6656" text-anchor="middle" font-family="sans-serif">注册</text>
+  <rect x="30" y="180" width="1140" height="300" fill="#f3d9c8" stroke="#b8ab8f" rx="8"/>
+  <text x="600" y="335" font-size="14" fill="#6f6656" text-anchor="middle" font-family="sans-serif">轮播图 Banner（3 张自动切换 + 指示点 + 左右箭头）</text>
+  <text x="600" y="210" font-size="18" text-anchor="middle" fill="#9d3232" font-family="sans-serif">标语区：紫禁城 · 六百年</text>
+  <rect x="30" y="500" width="190" height="40" fill="#f2c979" stroke="#c9a227" rx="8"/>
+  <text x="125" y="525" font-size="14" fill="#6f6656" text-anchor="middle" font-family="sans-serif">tab：热门推荐</text>
+  <rect x="230" y="500" width="150" height="40" fill="#f3ede0" stroke="#b8ab8f" rx="8"/>
+  <text x="305" y="525" font-size="14" fill="#6f6656" text-anchor="middle" font-family="sans-serif">tab：宫殿建筑</text><rect x="390" y="500" width="150" height="40" fill="#f3ede0" stroke="#b8ab8f" rx="8"/>
+  <text x="465" y="525" font-size="14" fill="#6f6656" text-anchor="middle" font-family="sans-serif">tab：珍宝文物</text><rect x="550" y="500" width="150" height="40" fill="#f3ede0" stroke="#b8ab8f" rx="8"/>
+  <text x="625" y="525" font-size="14" fill="#6f6656" text-anchor="middle" font-family="sans-serif">tab：御苑景观</text><rect x="710" y="500" width="150" height="40" fill="#f3ede0" stroke="#b8ab8f" rx="8"/>
+  <text x="785" y="525" font-size="14" fill="#6f6656" text-anchor="middle" font-family="sans-serif">tab：历史故事</text><rect x="870" y="500" width="150" height="40" fill="#f3ede0" stroke="#b8ab8f" rx="8"/>
+  <text x="945" y="525" font-size="14" fill="#6f6656" text-anchor="middle" font-family="sans-serif">tab：游览攻略</text>
+  <rect x="30" y="556" width="360" height="200" fill="#f3ede0" stroke="#b8ab8f" rx="8"/>
+  <text x="210" y="661" font-size="14" fill="#6f6656" text-anchor="middle" font-family="sans-serif">内容卡片×3（图+标题+摘要+数据）</text><rect x="420" y="556" width="360" height="200" fill="#f3ede0" stroke="#b8ab8f" rx="8"/>
+  <text x="600" y="661" font-size="14" fill="#6f6656" text-anchor="middle" font-family="sans-serif">内容卡片×3</text><rect x="810" y="556" width="360" height="200" fill="#f3ede0" stroke="#b8ab8f" rx="8"/>
+  <text x="990" y="661" font-size="14" fill="#6f6656" text-anchor="middle" font-family="sans-serif">内容卡片×3</text>
+
+  <rect x="30" y="800" width="1140" height="40" fill="#3a352e" rx="6"/>
+  <text x="600" y="825" font-size="14" fill="#cfc6b8" text-anchor="middle" font-family="sans-serif">页脚 footer：快速入口 | 管理员入口 | 项目信息（姓名 / 学号）</text>
+</svg>
