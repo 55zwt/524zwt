@@ -17,7 +17,7 @@
 
 ## 技术架构
 
-- 前端：原生 HTML5 + CSS3 + JavaScript（ES6+），未使用任何框架 / CDN；本地 ECharts 图表库（`frontend/js/lib/echarts.min.js`）；自制 iconfont 图标字体（`frontend/fonts/zhao_iconfont.ttf|woff`，fontTools 构建）；全部图片为本地原创 SVG（`frontend/images/`）
+- 前端：原生 HTML5 + CSS3 + JavaScript（ES6+），未使用任何框架 / CDN；本地 ECharts 图表库（`frontend/js/lib/echarts.min.js`）；自制 iconfont 图标字体（`frontend/fonts/zhao_iconfont.ttf|woff`，fontTools 构建）；真实故宫照片 15 张（来源 Wikimedia Commons 开放授权图库，已全部下载到本地 `frontend/images/`，运行时无外链）
 - 后端：Node.js + Express，RESTful + MVC（routes / controllers / services / models / middleware），端口 524，`express.static` 托管 `frontend/`，支持全跨域
 - 数据库：MySQL（库名 `zhao_db`，四张表：zhao_category / zhao_content / zhao_user / zhao_comment，每表 ≥8 条测试数据）
 - 登录态：HMAC-SHA256 签名 token（localStorage 保持，7 天有效期），请求头 `Authorization: Bearer <token>`

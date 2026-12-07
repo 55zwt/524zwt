@@ -126,3 +126,26 @@ INSERT INTO zhao_comment (id, zhao_content_id, zhao_user_id, zhao_username, zhao
 (11, 5, 4, '故宫铁粉', '御花园的连理柏好浪漫，秋天银杏配古柏绝了。', 5, 1, '2026-12-02 17:48:00'),
 (12, 2, 9, '晨逸漫游', '“正大光明”匾背后的立储故事讲解牌写得很清楚，长知识。', 4, 1, '2026-12-03 09:36:00');
 ```
+
+---
+
+## 变更 2：内容封面图片更换为真实照片（.svg → .jpg）
+
+时间：2026-12-07 | 大模型：GLM-5.3-Flash
+
+说明：应用户要求，12 条内容的封面图片由原创 SVG 插画更换为真实故宫照片（来源 Wikimedia Commons 开放授权图库，已下载至本地 frontend/images/，运行时无任何外链，符合"图片全部本地"规范）。按顺序在新机器重建数据库时，先执行变更 1 的建库脚本（其中的图片路径已同步更新为 .jpg），再执行以下 UPDATE 即可保证与当前线上一致：
+
+```sql
+UPDATE zhao_content SET zhao_image = 'images/zhao_c01.jpg' WHERE id = 1;
+UPDATE zhao_content SET zhao_image = 'images/zhao_c02.jpg' WHERE id = 2;
+UPDATE zhao_content SET zhao_image = 'images/zhao_c03.jpg' WHERE id = 3;
+UPDATE zhao_content SET zhao_image = 'images/zhao_c04.jpg' WHERE id = 4;
+UPDATE zhao_content SET zhao_image = 'images/zhao_c05.jpg' WHERE id = 5;
+UPDATE zhao_content SET zhao_image = 'images/zhao_c06.jpg' WHERE id = 6;
+UPDATE zhao_content SET zhao_image = 'images/zhao_c07.jpg' WHERE id = 7;
+UPDATE zhao_content SET zhao_image = 'images/zhao_c08.jpg' WHERE id = 8;
+UPDATE zhao_content SET zhao_image = 'images/zhao_c09.jpg' WHERE id = 9;
+UPDATE zhao_content SET zhao_image = 'images/zhao_c10.jpg' WHERE id = 10;
+UPDATE zhao_content SET zhao_image = 'images/zhao_c11.jpg' WHERE id = 11;
+UPDATE zhao_content SET zhao_image = 'images/zhao_c12.jpg' WHERE id = 12;
+```
