@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <!--
-    功能名称：故宫文旅宣传网站
-    作者：赵婉彤（学号 524，类名前缀 zwt_ 为姓名缩写）
-    建立时间：2026-11-03
-    使用大模型：GLM-5.3-Flash
+    功能名称：故宫文旅宣传网站（首页 · 高精度还原既有原型）
+    姓名：赵婉彤 | 学号：24001010524 | 时间：2026-12-10 | 大模型：GLM-5.3-FlashX
+    说明：全部类名以姓名缩写 zwt_ 开头（本页为高精度还原页），
+          与站内其他页面的 zhao_ 前缀样式共存于同一外部样式表 zhaowantong.css
 -->
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>紫禁城 · 故宫文旅宣传网站 - 524 赵婉彤</title>
-    <!-- 全局 CSS：变量 / 重置 / 通用组件 -->
-    <link rel="stylesheet" href="global.css">
+    <!-- 全站唯一外部 CSS（姓名全拼命名）：变量 / 重置 / 通用组件 / 首页还原样式 -->
+    <link rel="stylesheet" href="css/zhaowantong.css">
     <style>
-        /* ===== 页面私有样式（公共部分在 global.css） ===== */
+        /* ===== 页面私有样式（公共部分在 css/zhaowantong.css） ===== */
 
         /* ---------- 底部导航（浮空毛玻璃胶囊） ---------- */
         .zwt_nav {
@@ -501,7 +501,7 @@
         }
     </style>
 </head>
-<body>
+<body class="zwt_home">
     <!-- ===== SVG 图标雪碧图（iconfont 线性风格 · 20 枚）=====
          说明：symbol 的 id 仅用于 <use> 引用；
               页面所有样式一律使用类选择器（zwt_ 前缀），未使用 id 选择器 -->
