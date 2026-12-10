@@ -1,20 +1,19 @@
-:: 姓名：赵婉彤 | 学号：24001010524 | 时间：2026-12-07 | 大模型：GLM-5.3-Flash
 @echo off
-chcp 65001 >nul
-title 故宫文旅宣传网站 - 赵婉彤 24001010524
+:: Zhao Wantong 24001010524 - start script
+title Forbidden City Travel Website - port 524
 
 cd /d "%~dp0backend"
 
 if not exist "node_modules" (
-    echo 正在安装后端依赖...
+    echo Installing backend dependencies...
     call cnpm i
     if errorlevel 1 (
-        echo cnpm 安装失败，改用 npm 安装...
+        echo cnpm failed, trying npm ...
         call npm i
     )
 )
 
-echo 正在启动后端服务（端口 524）...
+echo Starting backend server on port 524 ...
 start "zwt-backend" cmd /k node app.js
 
 timeout /t 3 >nul
