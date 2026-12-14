@@ -16,3 +16,8 @@ npminstall-debug.log
 .trae/
 .trae-html-share-packages/
 .screenshots/
+
+# 报告重制过程的临时文件（旧截图目录、根目录临时截图工具依赖）
+/screenshots/
+/package.json
+/package-lock.json
