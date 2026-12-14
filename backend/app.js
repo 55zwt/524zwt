@@ -16,7 +16,7 @@ const zhao_adminRouter = require('./routes/zhao_admin');
 const zhao_aiRouter = require('./routes/zhao_ai');
 
 const zhao_app = zhao_express();
-const zhao_PORT = 524;
+const zhao_PORT = process.env.PORT || 524; // 本地固定 524，云端部署读取平台分配的 PORT
 
 // 支持所有跨域访问
 zhao_app.use(zhao_cors({ origin: '*' }));
@@ -40,7 +40,7 @@ zhao_app.use('/api', (zhao_req, zhao_res) => {
 });
 
 function zhao_startServer() {
-  zhao_app.listen(zhao_PORT, () => {
+  zhao_app.listen(zhao_PORT, '0.0.0.0', () => {
     console.log(`zwt server is running at http://localhost:${zhao_PORT}`);
   });
 }

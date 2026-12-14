@@ -13,6 +13,8 @@
 
 密码加密规则：`sha256(明文密码 + '::zhao524')` 转 hex 存储（admin 密码 admin123，其余用户密码 123456）。
 
+补充说明（2026-12-14，大模型：GLM-5.3-Flash）：为支持无 MySQL 环境的公网部署演示，`backend/data/zhao_seed.js` 由上述四表的真实数据导出生成（SQLite 兼容建表语句 + 全量 INSERT，与《24001010524-赵婉彤.sql》数据一致）。运行时 `models/zhao_db.js` 优先连接 MySQL；连接失败时自动加载该种子数据到 sql.js 内存库（演示降级模式），本机运行仍以 MySQL 为准，数据库结构与数据未做任何变更。
+
 ```sql
 CREATE DATABASE IF NOT EXISTS zhao_db DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 USE zhao_db;

@@ -242,3 +242,15 @@
 帮我把项目提交到github上，截图同步更改到项目报告里。
 
 产出说明：将报告截图目录 screenshots_redo（18 张）与重做的报告 docx/pdf、提示词记录 20 提交并推送 GitHub（临时截图工具依赖 package.json/package-lock.json 与旧截图目录加入 .gitignore）；推送成功后按最新 git log 重新生成 2.2.6 提交记录截图、按含记录 20 的最新文件重新生成 2.2.2 提示词截图，重建报告 docx/pdf 并再次提交推送，实现仓库内容与报告截图同步。
+
+---
+
+## 记录 21
+
+时间：2026-12-14 | 大模型名称：GLM-5.3-Flash
+
+提示词全文：
+
+给我一个公开的链接，老师点不开（附提交平台截图，运行地址填的是 localhost:524）。
+
+产出说明：部署平台仅支持单 Node.js 进程且不提供 MySQL，故为后端数据层新增双模式：models/zhao_db.js 优先连接 MySQL（本地行为不变），连接失败自动切换 sql.js 内存库并加载 backend/data/zhao_seed.js 种子数据（由本地 zhao_db 四表真实数据导出，SQLite 兼容语法）；app.js 改为读取 process.env.PORT（本地仍默认 524）并显式绑定 0.0.0.0；backend/package.json 新增 sql.js 依赖并以官方源更新 lockfile。编写 22 项接口回归脚本，MySQL 模式（524）与无库降级模式（5300，DB_HOST 指向不可达地址强制降级）全部 PASS，随后提交推送并用部署插件发布公网链接。
